@@ -1,1 +1,1 @@
-鸣谢: [ilanyu's Blog](http://blog.lanyus.com/)
+[website](http://www.hsweb.me) ,[donate](http://www.hsweb.me#donate) ,
