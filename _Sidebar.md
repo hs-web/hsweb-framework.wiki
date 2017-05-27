@@ -8,7 +8,7 @@
 ## 主要模块
 - [x] [[权限 | 3.0-auth ]]
 - [x] [[通用功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-commons ]]
-- [ ] [[并发包 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-concurrent ]]
-- [ ] [[动态数据源 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-datasource ]]
-- [ ] [[消息功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-message ]]
+- [x] [[并发包 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-concurrent ]]
+- [x] [[动态数据源 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-datasource ]]
+- [x] [[消息功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-message ]]
 - [x] [[业务功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-system ]]
