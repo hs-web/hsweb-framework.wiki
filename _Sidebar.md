@@ -3,12 +3,11 @@
      模块化,更细,更轻
      吸取经验,优化功能
 
-## 版本
-  [3.0](https://github.com/hs-web/hsweb-framework/tree/3.0)
-## 主要模块
-- [x] [[权限 | 3.0-auth ]]
-- [x] [[通用功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-commons ]]
-- [x] [[并发包 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-concurrent ]]
-- [x] [[动态数据源 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-datasource ]]
-- [x] [[消息功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-message ]]
-- [x] [[业务功能 | https://github.com/hs-web/hsweb-framework/blob/3.0/hsweb-system ]]
+### 开发手册
+1. [增删改查](crud)
+2. 权限控制
+3. [访问日志](logging)
+4. 动态数据源
+5. 常用并发工具
+6. 消息封装
+7. 其他工具
