@@ -21,9 +21,9 @@ hsweb 中提供了一套通用的增删改查封装([hsweb-commons](https://gith
 ```java
     public void method(){
        //where name=? or name = ?
-       createQuery().where("name","张三").or("name","李四").list();
+      List<MyEntity> list= createQuery().where("name","张三").or("name","李四").list();
        //set status=? where id = ?
-       createUpdate().set("status",1).where("id",id).exec(); //注意需要调用exec()
+      int updateNumber= createUpdate().set("status",1).where("id",id).exec(); //注意需要调用exec()
     }
 ```
 更多用法,详见:[hsweb-commons-service-simple](https://github.com/hs-web/hsweb-framework/tree/master/hsweb-commons/hsweb-commons-service/hsweb-commons-service-simple)
@@ -75,5 +75,5 @@ hsweb 中提供了一套通用的增删改查封装([hsweb-commons](https://gith
 
 然后就可以通过动态查询来查询了
 ```java
-createQuery().where("detail.email","admin@hsweb.me").single();
+List<MyEntity> list= createQuery().where("detail.email","admin@hsweb.me").single();
 ```
