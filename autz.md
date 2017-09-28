@@ -46,6 +46,7 @@ hsweb默认提供了使用注解来声明权限控制，可以在Controller类�
 
 实现接口:`DataAccessConfigConvert` 例如:
 ```java
+@Component
 public class MyDataAccessConfigConvert implements DataAccessConfigConvert {
     @Override
     public boolean isSupport(String type, String action, String config) {
@@ -65,6 +66,7 @@ public class MyDataAccessConfigConvert implements DataAccessConfigConvert {
    
 2. 创建`DataAccessHandler`用于控制权限
 ```java
+@Component
 public class CustomDataAccessHandler implements DataAccessHandler {
 
     @Override
