@@ -90,11 +90,11 @@ hsweb 默认提供了授权的http接口:`authorize/login`,使用Post提交 `use
 
 | 类名       | 说明          | 
 | ------------- |:-------------:| 
-| [`AuthorizationDecodeEvent`](src/main/java/org/hswebframework/web/authorization/listener/event/AuthorizationDecodeEvent.java)    | 接收到请求参数时 | 
-| [`AuthorizationBeforeEvent`](src/main/java/org/hswebframework/web/authorization/listener/event/AuthorizationBeforeEvent.java)      | 验证密码前触发      | 
-| [`AuthorizationFailedEvent`](src/main/java/org/hswebframework/web/authorization/listener/event/AuthorizationFailedEvent.java)      | 授权验证失败时触发      | 
-| [`AuthorizationSuccessEvent`](src/main/java/org/hswebframework/web/authorization/listener/event/AuthorizationSuccessEvent.java)      | 授权成功时触发      | 
-| [`AuthorizationExitEvent`](src/main/java/org/hswebframework/web/authorization/listener/event/AuthorizationExitEvent.java)      | 用户注销时触发      | 
+| `AuthorizationDecodeEvent`    | 接收到请求参数时 | 
+| `AuthorizationBeforeEvent`    | 验证密码前触发      | 
+| `AuthorizationFailedEvent`    | 授权验证失败时触发   | 
+| `AuthorizationSuccessEvent`   | 授权成功时触发      | 
+| `AuthorizationExitEvent`      | 用户注销时触发      | 
 
 例如:
 ```java
