@@ -110,3 +110,77 @@ public class CustomAuthorizationSuccessListener implements AuthorizationListener
         }
 }
 ```
+
+# 高级应用
+
+### 自定义token策略实现前后分离
+
+`UserTokenGenerator`: 在用户登录成功后,根据token_type参数,调用对应的`UserTokenGenerator`生成token.默认提供的是`SessionIdUserTokenGenerator`,使用sessionId作为token.
+
+`UserTokenParser`: 用于在接收到请求的时候,解析请求中的token,
+
+1. 自定义`UserTokenGenerator`
+```java
+@Component
+public class SimpleUserTokenGenerator implements UserTokenGenerator {
+
+    private int timeout = 30 * 60 * 1000;
+
+    @Override
+    public String getSupportTokenType() {
+       // 登录时,请求参数为 token_type = token 时,此配置生效
+        return "token";
+    }
+
+    @Override
+    public GeneratedToken generate(Authentication authentication) {
+        String token = IDGenerator.MD5.generate();
+
+        return new GeneratedToken() {
+            @Override
+            public Map<String, Object> getResponse() {
+                //返回给前端的参数,前端拿到此参数后自行处理
+                return Collections.singletonMap("token", token);
+            }
+
+            @Override
+            public String getToken() {
+                return token;
+            }
+
+            @Override
+            public int getTimeout() {
+                // token 超时时间,超过时间没有请求时,自动失效
+                return timeout;
+            }
+        };
+    }
+}
+```
+
+2. 自定义`UserTokenParser`
+```java
+public class SimpleUserTokenParser implements UserTokenParser {
+    @Override
+    public ParsedToken parseToken(HttpServletRequest request) {
+        //获取参数中的token
+        String token = request.getParameter("token");
+
+        if(StringUtils.isEmpty(token))return null;
+
+        return () -> token;
+    }
+}
+
+```
+
+3. 在请求`autorize/login`的时候,指定参数`token_type=token`,上述自定义配置将生效。请求结果:
+```json
+{
+"result":{
+  "token":"abc", //在接下来的请求参数中都带上: ?token=abc 即可
+  "userId":"user id"
+ },
+"status":200
+}
+```
