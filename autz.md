@@ -178,9 +178,9 @@ public class SimpleUserTokenParser implements UserTokenParser {
 ```json
 {
 "result":{
-  "token":"abc", //在接下来的请求参数中都带上: ?token=abc 即可
-  "userId":"user id"
+  "token":"abc",   "userId":"user id"
  },
 "status":200
 }
 ```
+将`result.token`记录下来,在接下来的请求参数中都带上: ?token=abc 即可
