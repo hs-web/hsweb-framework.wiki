@@ -184,3 +184,18 @@ public class SimpleUserTokenParser implements UserTokenParser {
 }
 ```
 将`result.token`记录下来,在接下来的请求参数中都带上: ?token=abc 即可
+
+# 启动服务时同步权限定义信息到数据库
+
+启动服务时，自动将权限定义(Controller上的@Authorize注解)同步到数据库中的权限表。避免每次新增权限都要去数据库里添加的麻烦.
+
+1. hsweb-system-authorization-starter已经实现了此功能: 
+修改配置文件以开启此功能
+```yml
+hsweb:
+  authorize:
+    auto-parse: true # 启动时解析权限定义，并触发AuthorizeDefinitionInitializedEvent事件
+    sync: true # 监听了AuthorizeDefinitionInitializedEvent事件，并自动同步到数据库中
+```
+
+2. 你也可以自行实现同步的逻辑: 实现 `ApplicationListener<AuthorizeDefinitionInitializedEvent>`即可
