@@ -11,7 +11,7 @@ hsweb除了提供了基本的RDAC权限控制外,还提供了数据权限控制,
       return ok(auth.getUser().getId());
     }
 
-   //第一种方式: 使用静态方法获取
+   //第二种方式: 使用静态方法获取
     @RequestMapping
     public ResponseMessage<String> getLoginUserId(){
       Authentication auth=Authentication.current().orElseThrow(UnAuthorizedException::new);
@@ -101,9 +101,9 @@ hsweb 默认提供了授权的http接口:`authorize/login`,使用Post提交 `use
 例如:
 ```java
 @Component
-public class CustomAuthorizationSuccessListener implements AuthorizationListener<AuthorizationSuccessEvent>{
+public class CustomAuthorizationSuccessListener implements ApplicationListener<AuthorizationSuccessEvent>{
         @Override
-        public void on(AuthorizationSuccessEvent event) {
+        public void onApplicationEvent(AuthorizationSuccessEvent event) {
             Authentication authentication=event.getAuthentication();
             //....
             System.out.println(authentication.getUser().getName()+"登录啦");
