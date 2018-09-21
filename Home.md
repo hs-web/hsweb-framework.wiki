@@ -1,5 +1,5 @@
 ## 快速开始
-参照[demo](https://github.com/hs-web/hsweb3-demo)来使用hsweb
+https://github.com/hs-web/hsweb-framework/tree/master/quick-start
 
 ## [最佳实践](最佳实践)
 hsweb正确的打开方式
